@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head"><div><h1>{{ loan.borrower.name }}</h1>
+<p class="muted">{{ loan.principal }} at {{ loan.annual_rate }}% for {{ loan.term_months }} months</p></div>
+<a class="btn" href="/loans/">All loans</a></div>
+<div class="stats">
+<div class="stat"><span>Monthly payment</span><strong>{{ payment }}</strong></div>
+<div class="stat"><span>Outstanding</span><strong>{{ outstanding }}</strong></div>
+<div class="stat"><span>Status</span><strong>{{ loan.status }}</strong></div>
+</div>
+{% if loan.status == "active" %}
+<div class="card"><h2>Record repayment</h2>
+<form method="post" action="/loans/{{ loan.pk }}/repay/" class="filters">{% csrf_token %}
+<label>Amount<input name="amount" type="number" step="0.01" required></label>
+<button class="btn primary" type="submit">Save repayment</button></form></div>
+{% endif %}
+<div class="card"><h2>Schedule</h2><table><thead><tr><th>#</th><th>Due</th><th>Payment</th><th>Interest</th><th>Principal</th></tr></thead><tbody>
+{% for row in schedule %}<tr><td>{{ row.n }}</td><td>{{ row.due }}</td><td>{{ row.payment }}</td><td>{{ row.interest }}</td><td>{{ row.principal }}</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="card"><h2>Repayments</h2><table><thead><tr><th>Date</th><th>Amount</th></tr></thead><tbody>
+{% for item in repayments %}<tr><td>{{ item.date }}</td><td>{{ item.amount }}</td></tr>
+{% empty %}<tr><td colspan="2">No repayments yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

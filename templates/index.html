@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Loan dashboard</h1><p class="muted">Portfolio snapshot for {{ today }}.</p>
+<div class="stats">
+<div class="stat"><span>Borrowers</span><strong>{{ borrowers }}</strong></div>
+<div class="stat"><span>Loans</span><strong>{{ loans }}</strong></div>
+<div class="stat"><span>Active</span><strong>{{ active }}</strong></div>
+<div class="stat"><span>Outstanding</span><strong>{{ outstanding }}</strong></div>
+</div>
+<div class="card"><div class="head"><h2>Recent loans</h2><a class="btn primary" href="/loans/new/">New loan</a></div>
+<table><thead><tr><th>Borrower</th><th>Principal</th><th>Term</th><th>Status</th></tr></thead><tbody>
+{% for loan in recent %}<tr><td><a href="/loans/{{ loan.pk }}/">{{ loan.borrower.name }}</a></td>
+<td>{{ loan.principal }}</td><td>{{ loan.term_months }} months</td><td>{{ loan.status }}</td></tr>
+{% empty %}<tr><td colspan="4">No loans yet. Run <code>python manage.py seed</code>.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
